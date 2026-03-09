@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-top: 30px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px white; }
+        to { text-shadow: 0 0 25px #ff004f; }
+    }
+
+    img {
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        margin-top: 20px;
+        box-shadow: 0 0 25px white;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        margin: 40px auto;
+        padding: 30px;
+        width: 85%;
+        max-width: 500px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+        background: #ff004f;
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1.1em;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: white;
+        color: #ff004f;
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.2em;
+        line-height: 1.6;
+        animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: fixed;
+        color: #ff004f;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday My Love ❤️</h1>
+
+<img src="photo.jpg" alt="My Love">
+
+<div class="card">
+    <p>
+        Today is not just your birthday,<br>
+        it’s the day my favorite person came into this world 🌍✨
+    </p>
+
+    <p>🎧 Click the surprise & feel my love</p>
+
+    <button onclick="playMusic()">Open Your Surprise 🎁</button>
+
+    <div id="message" class="hidden">
+        <p>
+            Dear <b>My handsome, sweet, caring, loving, and mere pyaare Shehzade</b> ❤️,<br><br>
+
+            You are my smile on bad days,  
+            my peace in chaos,  
+            and the most beautiful part of my life 💕<br><br>
+
+            On your special day, I want you to know  
+            how deeply loved, valued, and cherished you are 🌹<br><br>
+
+            I promise to stand with you,  
+            laugh with you,  
+            and love you endlessly 💞<br><br>
+
+            Happy Birthday, my everything 🎂🎉<br><br>
+
+            Forever Yours,<br>
+            <b>Sufiya (Aapki YEDI)</b> 💖
+        </p>
+
+        <p style="font-size:1.4em;">💖 I Love You Forever and ever and ever💖</p>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="janamjanam.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("bgMusic").play();
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+</script>
+
+</body>
+</html>

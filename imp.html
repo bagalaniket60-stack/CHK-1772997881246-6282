@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Surprise❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(270deg,#ff004c,#1a1a40,#ff6f91);
+    background-size:600% 600%;
+    animation:bg 12s infinite alternate;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    font-size:3em;
+    text-shadow:0 0 20px pink;
+}
+
+#type{
+    font-size:1.6em;
+    height:50px;
+    margin-top:10px;
+}
+
+.heart{
+    font-size:160px;
+    margin:20px 0;
+    animation:beat .9s infinite;
+    filter:drop-shadow(0 0 25px red);
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.35)}
+}
+
+button{
+    padding:15px 40px;
+    font-size:1.2em;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    background:white;
+    color:black;
+}
+
+/* 💕 Floating hearts */
+.float{
+    position:absolute;
+    font-size:24px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1}
+    to{transform:translateY(-10vh);opacity:0}
+}
+
+/* 🌹 Roses */
+.rose{
+    position:absolute;
+    top:-50px;
+    font-size:30px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* 🎆 Firework */
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:boom 1s ease-out;
+}
+@keyframes boom{
+    to{transform:scale(18);opacity:0}
+}
+
+/* ✨ Sparkles */
+.spark{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle 1.5s infinite;
+}
+@keyframes twinkle{
+    0%,100%{opacity:0}
+    50%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <h1>🎂 Happy Birthday Anjali ❤️</h1>
+    <div id="type"></div>
+    <div class="heart">❤️</div>
+    <button onclick="start()">▶ START SURPRISE</button>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+/* ⌨️ Typewriter */
+const lines=[
+ "Tum meri zindagi ho 💖",
+ "Tum meri har khushi ki wajah ho ✨",
+ "Tumhare bina sab adhura hai 😘",
+ "I LOVE YOU SO MUCH ❤️🔥"
+];
+let i=0,j=0;
+function type(){
+ if(i<lines.length){
+  if(j<lines[i].length){
+   document.getElementById("type").innerHTML+=lines[i][j++];
+   setTimeout(type,80);
+  }else{
+   setTimeout(()=>{document.getElementById("type").innerHTML="";j=0;i++;type();},1200);
+  }
+ }
+}
+
+/* 💕 Floating hearts */
+function floatingHearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="float";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=3+Math.random()*4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ },200);
+}
+
+/* 🌹 Roses */
+function roses(){
+ for(let i=0;i<40;i++){
+  let r=document.createElement("div");
+  r.className="rose";
+  r.innerHTML="🌹";
+  r.style.left=Math.random()*100+"vw";
+  r.style.animationDuration=3+Math.random()*5+"s";
+  document.body.appendChild(r);
+ }
+}
+
+/* 🎆 Fireworks */
+function fireworks(){
+ setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="fire";
+  f.style.left=Math.random()*100+"vw";
+  f.style.top=Math.random()*100+"vh";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1000);
+ },250);
+}
+
+/* ✨ Sparkles */
+function sparkles(){
+ for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="spark";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+ }
+}
+
+function start(){
+ document.getElementById("song").play();
+ type();
+ floatingHearts();
+ roses();
+ fireworks();
+ sparkles();
+}
+</script>
+
+</body>
+</html>

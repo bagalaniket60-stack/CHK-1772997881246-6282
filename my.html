@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Surprise ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(270deg,#ff004c,#1a1a40,#ff6f91);
+    background-size:600% 600%;
+    animation:bg 12s infinite alternate;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:10;
+}
+
+h1{font-size:2.8em;}
+#type{font-size:1.4em;height:45px;margin-top:10px;}
+
+.heart{
+    font-size:140px;
+    margin:20px 0;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+}
+
+button{
+    padding:14px 36px;
+    font-size:1.1em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* animations */
+.float,.rose{
+    position:absolute;
+    font-size:24px;
+}
+.float{
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1}
+    to{transform:translateY(-10vh);opacity:0}
+}
+.rose{
+    top:-40px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(120vh) rotate(360deg);}
+}
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:boom 1s ease-out;
+}
+@keyframes boom{
+    to{transform:scale(15);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <h1>🎂 Happy Birthday Anjali ❤️</h1>
+    <div id="type"></div>
+    <div class="heart">❤️</div>
+    <button onclick="start()">▶ Start Surprise</button>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+const lines=[
+ "Tum meri zindagi ho 💖",
+ "Tum meri har khushi ho ✨",
+ "Aaj sirf tumhara din 🎂",
+ "I LOVE YOU ❤️😘"
+];
+let i=0,j=0;
+
+function typeText(){
+ if(i<lines.length){
+  if(j<lines[i].length){
+   document.getElementById("type").innerHTML+=lines[i]
