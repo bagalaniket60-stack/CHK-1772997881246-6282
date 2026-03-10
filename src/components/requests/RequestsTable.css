@@ -1,0 +1,61 @@
+.requests-card .card-body {
+  padding-top: 6px;
+}
+
+.requests-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.requests-table thead {
+  background: #f1f5f9;
+}
+
+.requests-table th,
+.requests-table td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.requests-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.requests-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.requests-id {
+  white-space: nowrap;
+  color: #475569;
+  cursor: pointer;
+}
+
+.requests-location {
+  max-width: 200px;
+}
+
+.requests-empty {
+  text-align: center;
+  padding: 16px 0;
+  color: var(--text-muted);
+}
+
+/* Responsive table */
+
+@media (max-width: 640px) {
+  .requests-table th:nth-child(2),
+  .requests-table td:nth-child(2) {
+    display: none;
+  }
+}
+

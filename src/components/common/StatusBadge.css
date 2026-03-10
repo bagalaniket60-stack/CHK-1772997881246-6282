@@ -1,0 +1,32 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.status-badge--pending {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.status-badge--in-progress {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.status-badge--resolved {
+  color: #166534;
+  background: #dcfce7;
+}
+

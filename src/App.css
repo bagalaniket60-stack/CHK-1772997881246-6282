@@ -1,0 +1,54 @@
+/* Layout for main app */
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* Main content area */
+.app-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Grid that holds left and right sections */
+.app-grid {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Columns */
+.app-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-column-left {
+  min-width: 0;
+}
+
+.app-column-right {
+  min-width: 0;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 960px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-root {
+    padding: 12px;
+  }
+}
