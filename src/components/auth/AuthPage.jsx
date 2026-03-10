@@ -1,7 +1,14 @@
 import React, { useMemo, useState } from 'react';
+import { toast } from 'react-toastify';
 import './AuthPage.css';
 
 // Full-page login & registration for Smart Governance Portal
+const API_BASE =
+  (typeof import.meta !== 'undefined' &&
+    import.meta.env &&
+    import.meta.env.VITE_API_BASE_URL) ||
+  'http://localhost:5000/api';
+
 function AuthPage({ onAuthSuccess }) {
   const [activeTab, setActiveTab] = useState('login'); // 'login' | 'register'
   const [portalTypeLogin, setPortalTypeLogin] = useState('user'); // 'admin' | 'user'
@@ -94,22 +101,49 @@ function AuthPage({ onAuthSuccess }) {
     regPassword.length >= 8 &&
     regConfirm === regPassword;
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setLoginTouched({ email: true, password: true });
     if (!isLoginValid) return;
 
-    const portal =
-      portalTypeLogin === 'admin' ? 'admin' : 'user';
+    const portal = portalTypeLogin === 'admin' ? 'admin' : 'user';
 
-    // In a real app, perform API call and handle auth.
-    onAuthSuccess({
-      mode: 'login',
-      portal
-    });
+    const endpoint =
+      portal === 'admin' ? '/auth/admin/login' : '/auth/login';
+
+    try {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: loginEmail.trim(),
+          password: loginPassword
+        })
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        const msg =
+          errBody.message || 'Invalid email or password';
+        toast.error(msg);
+        return;
+      }
+      const data = await res.json();
+
+      onAuthSuccess({
+        mode: 'login',
+        portal,
+        token: data.token,
+        user: data.user
+      });
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error('Login failed', err);
+      // Soft failure without changing UI layout
+      toast.error('Invalid email or password');
+    }
   };
 
-  const handleRegisterSubmit = (e) => {
+  const handleRegisterSubmit = async (e) => {
     e.preventDefault();
     setRegTouched({
       name: true,
@@ -119,14 +153,42 @@ function AuthPage({ onAuthSuccess }) {
     });
     if (!isRegisterValid) return;
 
-    const portal =
-      portalTypeRegister === 'admin' ? 'admin' : 'user';
+    const portal = portalTypeRegister === 'admin' ? 'admin' : 'user';
 
-    // In a real app, perform API call and handle account creation.
-    onAuthSuccess({
-      mode: 'register',
-      portal
-    });
+    try {
+      const res = await fetch(`${API_BASE}/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: regName.trim(),
+          email: regEmail.trim(),
+          password: regPassword,
+          role: portal === "admin" ? "admin" : "user"
+        })
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        if (res.status === 409) {
+          toast.error('User already exists');
+        } else {
+          toast.error(errBody.message || 'Registration failed');
+        }
+        return;
+      }
+      await res.json();
+
+      toast.success('Registration successful. Please login.');
+      // After successful registration, switch to login tab
+      setActiveTab('login');
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error('Registration failed', err);
+      toast.error(
+        'Registration failed. Please ensure the server is running on http://localhost:5000 and try again.'
+      );
+    }
   };
 
   const isLoginTabActive = activeTab === 'login';

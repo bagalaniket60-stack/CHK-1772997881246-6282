@@ -15,7 +15,7 @@ function ServiceRequestForm({
   const [location, setLocation] = useState('');
   const [description, setDescription] = useState('');
   const [attachmentName, setAttachmentName] = useState('');
-  const [attachmentDataUrl, setAttachmentDataUrl] = useState('');
+  const [attachmentFile, setAttachmentFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUsingLocation, setIsUsingLocation] = useState(false);
   const [locationError, setLocationError] = useState('');
@@ -32,7 +32,7 @@ function ServiceRequestForm({
     setLocation('');
     setDescription('');
     setAttachmentName('');
-    setAttachmentDataUrl('');
+    setAttachmentFile(null);
   };
 
   // Simple client-side validation
@@ -67,39 +67,37 @@ function ServiceRequestForm({
     );
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isValid) return;
 
     setIsSubmitting(true);
 
-    // Simulate async call (e.g. API request)
-    setTimeout(() => {
-      onSubmit({
+    try {
+      await onSubmit({
         serviceId,
         location: location.trim(),
         description: description.trim(),
-        attachmentName: attachmentName || null,
-        attachmentDataUrl: attachmentDataUrl || null
+        file: attachmentFile || null
       });
       resetForm();
+    } catch (err) {
+      // Basic error handling; UI is unchanged.
+      // eslint-disable-next-line no-console
+      console.error('Failed to submit request', err);
+    } finally {
       setIsSubmitting(false);
-    }, 400);
+    }
   };
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
       setAttachmentName(file.name);
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = typeof reader.result === 'string' ? reader.result : '';
-        setAttachmentDataUrl(result);
-      };
-      reader.readAsDataURL(file);
+      setAttachmentFile(file);
     } else {
       setAttachmentName('');
-      setAttachmentDataUrl('');
+      setAttachmentFile(null);
     }
   };
 

@@ -12,7 +12,7 @@ const DEPARTMENT_OPTIONS = [
 
 const STATUS_OPTIONS = [
   { value: 'Active', label: 'Active' },
-  { value: 'Expired', label: 'Expired' }
+  { value: 'Inactive', label: 'Inactive' }
 ];
 
 function AdminAnnouncements({ announcements, onCreate, onUpdate }) {
@@ -160,7 +160,7 @@ function AdminAnnouncements({ announcements, onCreate, onUpdate }) {
                 className="admin-ann-input"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                title="Mark announcement as Active or Expired"
+                title="Mark announcement as Active or Inactive"
               >
                 {STATUS_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -201,7 +201,7 @@ function AdminAnnouncements({ announcements, onCreate, onUpdate }) {
                           ? 'admin-ann-status-active'
                           : 'admin-ann-status-expired'
                       }`}
-                      title="Change status to Active or Expired"
+                      title="Change status to Active or Inactive"
                     >
                       <select
                         className="admin-ann-status-select"
