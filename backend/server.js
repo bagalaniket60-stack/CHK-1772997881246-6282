@@ -1,14 +1,9 @@
-require("dotenv").config();
-import connectDB from "./config/db.js";
-
-connectDB();
+require('dotenv').config();
 const path = require('path');
 const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
-require('dotenv').config();
-
 const connectDB = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
@@ -61,6 +56,6 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Smart Governance API running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
 

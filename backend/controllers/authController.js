@@ -15,9 +15,10 @@ function signToken(user) {
   );
 }
 
-exports.register = async (req, res) => {
+exports.registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    console.log('Incoming register body:', req.body);
+    const { name, email, password, role } = req.body;
 
     if (!name || !email || !password) {
       return res
@@ -30,11 +31,11 @@ exports.register = async (req, res) => {
       return res.status(409).json({ message: 'User already exists' });
     }
 
-    // Role defaults to "user" in the model
     const user = await User.create({
       name,
       email,
-      password
+      password,
+      role: role || 'user'
     });
 
     const token = signToken(user);
@@ -56,6 +57,7 @@ exports.register = async (req, res) => {
 
 exports.loginUser = async (req, res) => {
   try {
+    console.log('Incoming user login body:', req.body);
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
@@ -98,6 +100,7 @@ exports.loginUser = async (req, res) => {
 
 exports.loginAdmin = async (req, res) => {
   try {
+    console.log('Incoming admin login body:', req.body);
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password required' });
