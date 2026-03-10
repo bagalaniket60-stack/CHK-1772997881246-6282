@@ -3,32 +3,40 @@ import './ServiceRequestForm.css';
 import Card from '../common/Card';
 
 // Form for creating a new service request
-function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
+function ServiceRequestForm({
+  t,
+  id,
+  services,
+  selectedServiceId,
+  onSubmit
+}) {
   // Local form state
-  const [serviceValue, setServiceValue] = useState('');
+  const [serviceId, setServiceId] = useState('');
   const [location, setLocation] = useState('');
   const [description, setDescription] = useState('');
   const [attachmentName, setAttachmentName] = useState('');
+  const [attachmentDataUrl, setAttachmentDataUrl] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUsingLocation, setIsUsingLocation] = useState(false);
   const [locationError, setLocationError] = useState('');
 
   // Whenever user clicks a service card, pre-select it in the dropdown
   useEffect(() => {
-    if (selectedService) {
-      setServiceValue(selectedService);
+    if (selectedServiceId) {
+      setServiceId(selectedServiceId);
     }
-  }, [selectedService]);
+  }, [selectedServiceId]);
 
   // Reset all fields after successful submit
   const resetForm = () => {
     setLocation('');
     setDescription('');
     setAttachmentName('');
+    setAttachmentDataUrl('');
   };
 
   // Simple client-side validation
-  const isValid = serviceValue && location.trim() && description.trim();
+  const isValid = serviceId && location.trim() && description.trim();
 
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -68,10 +76,11 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
     // Simulate async call (e.g. API request)
     setTimeout(() => {
       onSubmit({
-        service: serviceValue,
+        serviceId,
         location: location.trim(),
         description: description.trim(),
-        attachmentName: attachmentName || null
+        attachmentName: attachmentName || null,
+        attachmentDataUrl: attachmentDataUrl || null
       });
       resetForm();
       setIsSubmitting(false);
@@ -82,34 +91,41 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
     const file = e.target.files?.[0];
     if (file) {
       setAttachmentName(file.name);
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = typeof reader.result === 'string' ? reader.result : '';
+        setAttachmentDataUrl(result);
+      };
+      reader.readAsDataURL(file);
     } else {
       setAttachmentName('');
+      setAttachmentDataUrl('');
     }
   };
 
   return (
     <Card
-      title="New Service Request"
-      subtitle="Submit a request for your municipal service needs"
+      title={t('newRequestTitle')}
+      subtitle={t('newRequestSubtitle')}
       className="service-form-card"
     >
       <form id={id} className="service-form" onSubmit={handleSubmit}>
         {/* Service dropdown */}
         <div className="form-field">
           <label className="form-label" htmlFor="service">
-            Service
+            {t('formServiceLabel')}
           </label>
           <select
             id="service"
             className="form-input"
-            value={serviceValue}
-            onChange={(e) => setServiceValue(e.target.value)}
-            title="Select a service"
+            value={serviceId}
+            onChange={(e) => setServiceId(e.target.value)}
+            title={t('formServicePlaceholder')}
           >
-            <option value="">Select a service</option>
+            <option value="">{t('formServicePlaceholder')}</option>
             {services.map((service) => (
-              <option key={service.id} value={service.name}>
-                {service.name}
+              <option key={service.id} value={service.id}>
+                {t(`services.${service.id}.name`) || service.name}
               </option>
             ))}
           </select>
@@ -118,14 +134,14 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
         {/* Location (GPS only) */}
         <div className="form-field">
           <label className="form-label" htmlFor="location">
-            Location
+            {t('formLocationLabel')}
           </label>
           <div className="location-row">
             <input
               id="location"
               type="text"
               className="form-input location-input"
-              placeholder="Use the button to detect your current GPS location"
+              placeholder={t('formLocationPlaceholder')}
               value={location}
               readOnly
             />
@@ -136,32 +152,32 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
               disabled={isUsingLocation}
               title="Use your current GPS location"
             >
-              {isUsingLocation ? 'Detecting…' : 'Use current location'}
+              {isUsingLocation
+                ? t('formDetectingLocation')
+                : t('formUseCurrentLocation')}
             </button>
           </div>
           {locationError && (
             <p className="field-hint field-hint-error">{locationError}</p>
           )}
           {!locationError && (
-            <p className="field-hint">
-              You can type an address or use your current GPS location.
-            </p>
+            <p className="field-hint">{t('formLocationHint')}</p>
           )}
         </div>
 
         {/* File upload */}
         <div className="form-field">
-          <label className="form-label">Upload image (optional)</label>
+          <label className="form-label">{t('formUploadLabel')}</label>
           <div className="file-input-wrapper">
             <label
               className="file-input-label"
-              title="Upload an optional image file"
+              title={t('formUploadTooltip')}
             >
-              <span>Choose file</span>
+              <span>{t('formChooseFile')}</span>
               <input type="file" accept="image/*" onChange={handleFileChange} />
             </label>
             <span className="file-input-name">
-              {attachmentName || 'No file selected'}
+              {attachmentName || t('formNoFileSelected')}
             </span>
           </div>
         </div>
@@ -169,13 +185,13 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
         {/* Description textarea */}
         <div className="form-field">
           <label className="form-label" htmlFor="description">
-            Description
+            {t('formDescriptionLabel')}
           </label>
           <textarea
             id="description"
             className="form-input form-textarea"
             rows={4}
-            placeholder="Describe the issue or request in detail..."
+            placeholder={t('formDescriptionPlaceholder')}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
@@ -187,12 +203,12 @@ function ServiceRequestForm({ id, services, selectedService, onSubmit }) {
             type="submit"
             className="form-submit-button"
             disabled={!isValid || isSubmitting}
-            title="Submit this service request"
+            title={t('formSubmitTooltip')}
           >
-            {isSubmitting ? 'Submitting...' : 'Submit Request'}
+            {isSubmitting ? t('formSubmitting') : t('formSubmit')}
           </button>
           <span className="form-hint">
-            Your request will be assigned a tracking ID after submission.
+            {t('formTrackingHint')}
           </span>
         </div>
       </form>

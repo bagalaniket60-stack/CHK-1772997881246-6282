@@ -1,5 +1,17 @@
 /* Layout for main app */
 
+/* Global cursor guidance */
+button,
+[role='button'],
+select {
+  cursor: pointer;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
 .app-root {
   min-height: 100vh;
   display: flex;
@@ -51,4 +63,43 @@
   .app-root {
     padding: 12px;
   }
+}
+
+.admin-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 18px;
+}
+
+.admin-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.admin-description {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.admin-logout-button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fef2f2;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(239, 68, 68, 0.48);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.admin-logout-button:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(185, 28, 28, 0.6);
 }

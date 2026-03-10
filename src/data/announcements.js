@@ -1,24 +1,31 @@
-// Announcements displayed in the side panel
+// Initial admin-created announcements used to seed the system
 export const initialAnnouncements = [
   {
-    id: 1,
+    id: 'ANN101',
+    department: 'water',
     title: 'Water supply maintenance',
-    description:
-      'Scheduled maintenance in Sector 12 on 15th March, 10 AM - 4 PM.',
-    category: 'Water Supply'
+    message:
+      'Scheduled maintenance in Sector 12 on 15th March from 10 AM to 4 PM.',
+    date: '2026-03-15',
+    status: 'Active'
   },
   {
-    id: 2,
+    id: 'ANN102',
+    department: 'property-tax',
     title: 'Property tax deadline',
-    description:
-      'Last date to pay property tax for FY 2025–26 is 31st March.',
-    category: 'Property Tax'
+    message:
+      'Last date to pay property tax for FY 2025–26 is 31st March. Avoid penalties by paying on time.',
+    date: '2026-03-31',
+    status: 'Active'
   },
   {
-    id: 3,
+    id: 'ANN103',
+    department: 'sanitation',
     title: 'City clean-up drive',
-    description: 'Join the city-wide clean-up drive this Sunday, 7 AM onwards.',
-    category: 'Sanitation'
+    message:
+      'Join the city-wide clean-up drive this Sunday from 7 AM onwards. Volunteer registrations are open.',
+    date: '2026-03-20',
+    status: 'Active'
   }
 ];
 

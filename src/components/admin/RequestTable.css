@@ -1,0 +1,95 @@
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table thead {
+  background: #f1f5f9;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.admin-table th {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 18px 0;
+}
+
+.admin-id {
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.admin-location {
+  max-width: 220px;
+}
+
+.admin-description {
+  max-width: 320px;
+}
+
+.admin-muted {
+  color: var(--text-muted);
+}
+
+.admin-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.admin-image-link:hover .admin-thumb {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+}
+
+.admin-date {
+  white-space: nowrap;
+  color: #334155;
+}
+
+.admin-status {
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  padding: 6px 10px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.admin-assign {
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  padding: 6px 10px;
+  background: #ffffff;
+  font-size: 13px;
+  min-width: 160px;
+}
+
