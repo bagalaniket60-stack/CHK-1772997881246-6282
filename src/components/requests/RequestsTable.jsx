@@ -1,10 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './RequestsTable.css';
 import Card from '../common/Card';
 import StatusBadge from '../common/StatusBadge';
 
-// Table that shows user's existing requests
-function RequestsTable({ t, requests }) {
+function RequestsTable({ requests }) {
+  const { t } = useTranslation();
+
   const getStatusLabel = (status) => {
     if (status === 'pending') return t('statusPending');
     if (status === 'in_progress') return t('statusInProgress');
@@ -17,7 +19,7 @@ function RequestsTable({ t, requests }) {
       title={t('requestsTitle')}
       subtitle={t('requestsSubtitle')}
       className="requests-card"
-      footer={t('requestsFooter', requests.length)}
+      footer={t('requestsFooter', { count: requests.length })}
     >
       <div className="requests-table-wrapper">
         <table className="requests-table">
@@ -41,7 +43,7 @@ function RequestsTable({ t, requests }) {
                 <tr key={req.id}>
                   <td
                     className="requests-id"
-                    title={`View details for request ${req.id}`}
+                    title={t('requestViewDetails', { id: req.id })}
                   >
                     {req.id}
                   </td>
@@ -61,4 +63,3 @@ function RequestsTable({ t, requests }) {
 }
 
 export default RequestsTable;
-

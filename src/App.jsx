@@ -2,19 +2,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useTranslation } from 'react-i18next';
 
 import Header from './components/layout/Header';
 import ServiceCards from './components/services/ServiceCards';
 import ServiceRequestForm from './components/forms/ServiceRequestForm';
 import AnnouncementsPanel from './components/announcements/AnnouncementsPanel';
 import RequestsTable from './components/requests/RequestsTable';
-import AuthPage from './components/auth/AuthPage';
 import AdminDashboard from './components/admin/AdminDashboard';
 
 import { services } from './data/services';
-import { LANGUAGES, translations } from './i18n/translations';
-import { loadRequests, saveRequests } from './data/requestsStore';
-import { loadAnnouncements, saveAnnouncements } from './data/announcementsStore';
 
 // Main application component for the Smart Governance Portal
 function App() {
@@ -24,22 +21,11 @@ function App() {
       import.meta.env.VITE_API_BASE_URL) ||
     'http://localhost:5000/api';
 
-  // Which top-level view is shown: auth screen, user dashboard, or admin dashboard
-  const [view, setView] = useState('auth'); // 'auth' | 'user' | 'admin'
+  // Which top-level view is shown: user dashboard or admin dashboard (no auth screen)
+  const [view, setView] = useState('user'); // 'user' | 'admin'
 
-  // Language selection for the full interface
-  const [language, setLanguage] = useState('en');
-
-  // Auth state (user + JWT), used for API calls
-  const [auth, setAuth] = useState(() => {
-    try {
-      const raw = localStorage.getItem('sgp_auth_v1');
-      if (!raw) return { token: null, user: null };
-      return JSON.parse(raw);
-    } catch {
-      return { token: null, user: null };
-    }
-  });
+  // Auth state - default allows access without login; API calls may fail without real token
+  const [auth, setAuth] = useState({ token: null, user: null });
 
   // State to hold all requests (table data)
   const [requests, setRequests] = useState([]);
@@ -56,17 +42,7 @@ function App() {
   const currentUserId = auth.user?.id;
   const isAdmin = auth.user?.role === 'admin';
 
-  // Translate helper
-  const t = useMemo(() => {
-    const dict = translations[language] || translations.en;
-    return (key, ...args) => {
-      const value = key
-        .split('.')
-        .reduce((acc, part) => (acc ? acc[part] : undefined), dict);
-      if (typeof value === 'function') return value(...args);
-      return value ?? key;
-    };
-  }, [language]);
+  const { t } = useTranslation();
 
   const apiRequestToUi = (r) => {
     const serviceName = r.service || '';
@@ -157,28 +133,11 @@ function App() {
     );
   }, [requests, searchQuery, t]);
 
-  const handleAuthSuccess = ({ portal, token, user }) => {
-    const nextAuth = { token, user };
-    setAuth(nextAuth);
-    try {
-      localStorage.setItem('sgp_auth_v1', JSON.stringify(nextAuth));
-    } catch {
-      // ignore
-    }
-    setView(portal === 'admin' ? 'admin' : 'user');
-    toast.success('Login successful');
-  };
-
   const handleLogout = () => {
     setAuth({ token: null, user: null });
     setRequests([]);
     setAnnouncements([]);
-    try {
-      localStorage.removeItem('sgp_auth_v1');
-    } catch {
-      // ignore
-    }
-    setView('auth');
+    setView('user');
   };
 
   const handleUpdateRequest = async (requestId, patch) => {
@@ -332,15 +291,6 @@ function App() {
     fetchAdminRequests();
   }, [API_BASE, view, auth.token, isAdmin]);
 
-  if (view === 'auth') {
-    return (
-      <>
-        <AuthPage onAuthSuccess={handleAuthSuccess} />
-        <ToastContainer position="top-right" autoClose={3000} />
-      </>
-    );
-  }
-
   if (view === 'admin') {
     return (
       <>
@@ -358,32 +308,35 @@ function App() {
     );
   }
 
-  // User dashboard (existing Smart Governance Portal interface)
+  // User dashboard (main portal interface)
   return (
     <>
       <div className="app-root">
-        {/* Top header with logo, search, notifications, user */}
-        <Header
-          t={t}
-          languages={LANGUAGES}
-          language={language}
-          onLanguageChange={setLanguage}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-        />
+        <div className="app-header-row">
+          <Header
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+          />
+          <button
+            type="button"
+            className="app-admin-link"
+            onClick={() => setView('admin')}
+            title={t('appAdminDashboardTitle')}
+          >
+            {t('appAdminDashboard')}
+          </button>
+      </div>
 
-        <main className="app-main">
+      <main className="app-main">
           {/* Left: services and form / Right: announcements and requests */}
           <section className="app-grid">
             <div className="app-column app-column-left">
               <ServiceCards
-                t={t}
                 services={services}
                 onServiceClick={handleServiceCardClick}
               />
 
               <ServiceRequestForm
-                t={t}
                 id="service-request-form"
                 services={services}
                 selectedServiceId={selectedServiceId}
@@ -393,15 +346,14 @@ function App() {
 
             <div className="app-column app-column-right">
               <AnnouncementsPanel
-                t={t}
                 announcements={announcements}
                 services={services}
               />
-              <RequestsTable t={t} requests={filteredRequests} />
+              <RequestsTable requests={filteredRequests} />
             </div>
           </section>
-        </main>
-      </div>
+      </main>
+    </div>
       <ToastContainer position="top-right" autoClose={3000} />
     </>
   );

@@ -1,21 +1,19 @@
-import React, { useMemo, useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import './Header.css';
 
-// Header with logo, search, notifications and user profile
-function Header({
-  t,
-  languages,
-  language,
-  onLanguageChange,
-  searchQuery,
-  onSearchChange
-}) {
+const LANGUAGES = [
+  { code: 'en', labelKey: 'languageEnglish' },
+  { code: 'hi', labelKey: 'languageHindi' },
+  { code: 'mr', labelKey: 'languageMarathi' }
+];
+
+function Header({ searchQuery, onSearchChange }) {
+  const { t, i18n } = useTranslation();
   const [isLangOpen, setIsLangOpen] = useState(false);
   const menuRef = useRef(null);
 
-  const currentLang = useMemo(() => {
-    return languages.find((l) => l.code === language) || languages[0];
-  }, [languages, language]);
+  const currentLang = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -28,9 +26,13 @@ function Header({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const handleLanguageChange = (code) => {
+    i18n.changeLanguage(code);
+    setIsLangOpen(false);
+  };
+
   return (
     <header className="header">
-      {/* Left section: logo and title */}
       <div className="header-left">
         <div className="header-logo">
           <span className="header-logo-icon">🏛️</span>
@@ -41,7 +43,6 @@ function Header({
         </div>
       </div>
 
-      {/* Center: search bar */}
       <div className="header-center">
         <input
           className="header-search"
@@ -52,7 +53,6 @@ function Header({
         />
       </div>
 
-      {/* Right: notification icon and user profile */}
       <div className="header-right">
         <button
           className="header-icon-button"
@@ -63,7 +63,6 @@ function Header({
           🔔
         </button>
 
-        {/* Language dropdown */}
         <div className="lang-dropdown" ref={menuRef}>
           <button
             type="button"
@@ -75,27 +74,24 @@ function Header({
             title={t('tooltipSelectLanguage')}
           >
             <span className="lang-globe">🌐</span>
-            <span className="lang-abbr">{currentLang.abbr}</span>
+            <span className="lang-abbr">{currentLang.code.toUpperCase()}</span>
             <span className={`lang-arrow ${isLangOpen ? 'open' : ''}`}>▾</span>
           </button>
 
           {isLangOpen && (
             <div className="lang-menu" role="menu">
-              {languages.map((opt) => (
+              {LANGUAGES.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
                   role="menuitem"
                   className={`lang-option ${
-                    opt.code === language ? 'selected' : ''
+                    i18n.language === opt.code ? 'selected' : ''
                   }`}
-                  onClick={() => {
-                    onLanguageChange(opt.code);
-                    setIsLangOpen(false);
-                  }}
+                  onClick={() => handleLanguageChange(opt.code)}
                 >
-                  <span className="lang-option-label">{opt.label}</span>
-                  <span className="lang-option-abbr">{opt.abbr}</span>
+                  <span className="lang-option-label">{t(opt.labelKey)}</span>
+                  <span className="lang-option-abbr">{opt.code.toUpperCase()}</span>
                 </button>
               ))}
             </div>
@@ -110,8 +106,8 @@ function Header({
         >
           <div className="header-avatar">J</div>
           <div className="header-profile-text">
-            <span className="header-profile-label">Hi,</span>
-            <span className="header-profile-name">John</span>
+            <span className="header-profile-label">{t('headerProfileHi')}</span>
+            <span className="header-profile-name">{t('headerProfileName')}</span>
           </div>
         </div>
       </div>
@@ -120,4 +116,3 @@ function Header({
 }
 
 export default Header;
-

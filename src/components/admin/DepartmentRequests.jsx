@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import './DepartmentRequests.css';
 import RequestTable from './RequestTable';
 
@@ -9,6 +10,8 @@ function DepartmentRequests({
   services,
   onUpdateRequest
 }) {
+  const { t } = useTranslation();
+
   const departmentRequests = useMemo(() => {
     return requests
       .filter((r) => r.serviceId === departmentKey)
@@ -21,9 +24,8 @@ function DepartmentRequests({
       <div className="dept-header">
         <div>
           <h2 className="dept-title">{departmentLabel}</h2>
-          <p className="dept-subtitle" title="Requests are grouped by service">
-            Showing {departmentRequests.length} request
-            {departmentRequests.length === 1 ? '' : 's'} for this department
+          <p className="dept-subtitle" title={t('adminRequestsGroupedByService')}>
+            {t('adminShowingRequests', { count: departmentRequests.length })}
           </p>
         </div>
       </div>
@@ -38,4 +40,3 @@ function DepartmentRequests({
 }
 
 export default DepartmentRequests;
-

@@ -19,6 +19,29 @@ textarea {
   padding: 16px;
 }
 
+.app-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-admin-link {
+  margin-left: auto;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #1a1a1a);
+  background: var(--card-bg, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.app-admin-link:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
 /* Main content area */
 .app-main {
   flex: 1;

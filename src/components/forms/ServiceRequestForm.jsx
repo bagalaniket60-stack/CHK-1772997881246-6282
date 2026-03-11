@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import './ServiceRequestForm.css';
 import Card from '../common/Card';
 
-// Form for creating a new service request
 function ServiceRequestForm({
-  t,
   id,
   services,
   selectedServiceId,
   onSubmit
 }) {
-  // Local form state
+  const { t } = useTranslation();
   const [serviceId, setServiceId] = useState('');
   const [location, setLocation] = useState('');
   const [description, setDescription] = useState('');
@@ -20,14 +19,12 @@ function ServiceRequestForm({
   const [isUsingLocation, setIsUsingLocation] = useState(false);
   const [locationError, setLocationError] = useState('');
 
-  // Whenever user clicks a service card, pre-select it in the dropdown
   useEffect(() => {
     if (selectedServiceId) {
       setServiceId(selectedServiceId);
     }
   }, [selectedServiceId]);
 
-  // Reset all fields after successful submit
   const resetForm = () => {
     setLocation('');
     setDescription('');
@@ -35,12 +32,11 @@ function ServiceRequestForm({
     setAttachmentFile(null);
   };
 
-  // Simple client-side validation
   const isValid = serviceId && location.trim() && description.trim();
 
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
-      setLocationError('Geolocation is not supported in this browser.');
+      setLocationError(t('formGeolocationError'));
       return;
     }
 
@@ -57,7 +53,7 @@ function ServiceRequestForm({
         setIsUsingLocation(false);
       },
       (err) => {
-        setLocationError(err.message || 'Unable to fetch current location.');
+        setLocationError(err.message || t('formLocationFetchError'));
         setIsUsingLocation(false);
       },
       {
@@ -82,8 +78,6 @@ function ServiceRequestForm({
       });
       resetForm();
     } catch (err) {
-      // Basic error handling; UI is unchanged.
-      // eslint-disable-next-line no-console
       console.error('Failed to submit request', err);
     } finally {
       setIsSubmitting(false);
@@ -108,7 +102,6 @@ function ServiceRequestForm({
       className="service-form-card"
     >
       <form id={id} className="service-form" onSubmit={handleSubmit}>
-        {/* Service dropdown */}
         <div className="form-field">
           <label className="form-label" htmlFor="service">
             {t('formServiceLabel')}
@@ -129,7 +122,6 @@ function ServiceRequestForm({
           </select>
         </div>
 
-        {/* Location (GPS only) */}
         <div className="form-field">
           <label className="form-label" htmlFor="location">
             {t('formLocationLabel')}
@@ -148,7 +140,7 @@ function ServiceRequestForm({
               className="location-gps-button"
               onClick={handleUseCurrentLocation}
               disabled={isUsingLocation}
-              title="Use your current GPS location"
+              title={t('formUseCurrentLocation')}
             >
               {isUsingLocation
                 ? t('formDetectingLocation')
@@ -163,7 +155,6 @@ function ServiceRequestForm({
           )}
         </div>
 
-        {/* File upload */}
         <div className="form-field">
           <label className="form-label">{t('formUploadLabel')}</label>
           <div className="file-input-wrapper">
@@ -180,7 +171,6 @@ function ServiceRequestForm({
           </div>
         </div>
 
-        {/* Description textarea */}
         <div className="form-field">
           <label className="form-label" htmlFor="description">
             {t('formDescriptionLabel')}
@@ -195,7 +185,6 @@ function ServiceRequestForm({
           />
         </div>
 
-        {/* Submit button */}
         <div className="form-actions">
           <button
             type="submit"
@@ -215,4 +204,3 @@ function ServiceRequestForm({
 }
 
 export default ServiceRequestForm;
-

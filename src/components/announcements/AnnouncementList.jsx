@@ -1,10 +1,16 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './AnnouncementList.css';
 
 function AnnouncementList({ announcements, services }) {
+  const { t } = useTranslation();
+
   const getDepartmentLabel = (department) => {
-    const svc = services.find((s) => s.id === department);
-    return svc?.name || department;
+    const svc = services.find(
+      (s) => s.id === department || s.name === department
+    );
+    if (svc) return t(`services.${svc.id}.name`);
+    return department;
   };
 
   const isNew = (a) => a.status === 'Active';
@@ -12,7 +18,7 @@ function AnnouncementList({ announcements, services }) {
   if (!announcements || announcements.length === 0) {
     return (
       <p className="ann-empty">
-        No announcements at the moment. New updates will appear here.
+        {t('annEmpty')}
       </p>
     );
   }
@@ -25,17 +31,17 @@ function AnnouncementList({ announcements, services }) {
           className={`ann-item ${isNew(a) ? 'ann-item-new' : ''}`}
           role="button"
           tabIndex={0}
-          title="Click to read full announcement"
+          title={t('announcementTooltip')}
         >
           <div className="ann-item-header">
             <span className="ann-dept">{getDepartmentLabel(a.department)}</span>
-            {isNew(a) && <span className="ann-chip">New</span>}
+            {isNew(a) && <span className="ann-chip">{t('announcementNewChip')}</span>}
           </div>
           <h3 className="ann-title">{a.title}</h3>
           <p className="ann-message">{a.message}</p>
           <p className="ann-meta">
             {a.date && <span>{a.date}</span>}
-            {!a.date && <span>Announcement</span>}
+            {!a.date && <span>{t('annMetaFallback')}</span>}
           </p>
         </li>
       ))}
@@ -44,4 +50,3 @@ function AnnouncementList({ announcements, services }) {
 }
 
 export default AnnouncementList;
-

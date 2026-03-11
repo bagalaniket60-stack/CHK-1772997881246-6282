@@ -1,47 +1,50 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './RequestTable.css';
 
-const STATUS_OPTIONS = [
-  { value: 'pending', label: 'Pending' },
-  { value: 'in_progress', label: 'In Progress' },
-  { value: 'resolved', label: 'Resolved' }
-];
+const STATUS_KEYS = {
+  pending: 'statusPending',
+  in_progress: 'statusInProgress',
+  resolved: 'statusResolved'
+};
 
 function RequestTable({ requests, services, onUpdateRequest }) {
+  const { t } = useTranslation();
+
   const getServiceLabel = (serviceId) => {
     const svc = services.find((s) => s.id === serviceId);
-    return svc?.name || serviceId;
+    return svc ? t(`services.${serviceId}.name`) : serviceId;
   };
 
   return (
     <div className="admin-table-wrap">
-      <table className="admin-table" aria-label="Requests table">
+      <table className="admin-table" aria-label={t('requestsTitle')}>
         <thead>
           <tr>
-            <th title="Request ID">Request ID</th>
-            <th title="Service / Department">Service</th>
-            <th title="Location captured via GPS or text">Location</th>
-            <th title="Citizen description">Description</th>
-            <th title="Uploaded image (if any)">Image</th>
-            <th title="Date submitted">Date</th>
-            <th title="Current status">Status</th>
-            <th title="Assign worker/technician">Assign</th>
+            <th title={t('adminRequestId')}>{t('adminRequestId')}</th>
+            <th title={t('adminService')}>{t('adminService')}</th>
+            <th title={t('adminLocation')}>{t('adminLocation')}</th>
+            <th title={t('adminDescription')}>{t('adminDescription')}</th>
+            <th title={t('adminImage')}>{t('adminImage')}</th>
+            <th title={t('adminDate')}>{t('adminDate')}</th>
+            <th title={t('adminStatus')}>{t('adminStatus')}</th>
+            <th title={t('adminAssign')}>{t('adminAssign')}</th>
           </tr>
         </thead>
         <tbody>
           {requests.length === 0 ? (
             <tr>
               <td className="admin-empty" colSpan={8}>
-                No requests in this department.
+                {t('adminNoRequestsInDept')}
               </td>
             </tr>
           ) : (
             requests.map((r) => (
               <tr key={r.id}>
-                <td className="admin-id" title="Copy or reference this Request ID">
+                <td className="admin-id" title={t('adminCopyRequestId')}>
                   {r.id}
                 </td>
-                <td title="Service / Department">{getServiceLabel(r.serviceId)}</td>
+                <td title={t('adminService')}>{getServiceLabel(r.serviceId)}</td>
                 <td className="admin-location" title={r.location}>
                   {r.location}
                 </td>
@@ -55,21 +58,21 @@ function RequestTable({ requests, services, onUpdateRequest }) {
                       href={r.attachmentDataUrl}
                       target="_blank"
                       rel="noreferrer"
-                      title="Open uploaded image"
+                      title={t('adminOpenImage')}
                     >
                       <img
                         className="admin-thumb"
                         src={r.attachmentDataUrl}
-                        alt={r.attachmentName || 'Uploaded'}
+                        alt={r.attachmentName || t('adminImage')}
                       />
                     </a>
                   ) : (
-                    <span className="admin-muted" title="No image uploaded">
+                    <span className="admin-muted" title={t('adminNoImage')}>
                       —
                     </span>
                   )}
                 </td>
-                <td className="admin-date" title="Date submitted">
+                <td className="admin-date" title={t('adminDate')}>
                   {r.date || '—'}
                 </td>
                 <td>
@@ -79,11 +82,11 @@ function RequestTable({ requests, services, onUpdateRequest }) {
                     onChange={(e) =>
                       onUpdateRequest(r.id, { status: e.target.value })
                     }
-                    title="Update request status"
+                    title={t('adminUpdateStatus')}
                   >
-                    {STATUS_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                    {Object.entries(STATUS_KEYS).map(([value, key]) => (
+                      <option key={value} value={value}>
+                        {t(key)}
                       </option>
                     ))}
                   </select>
@@ -96,8 +99,8 @@ function RequestTable({ requests, services, onUpdateRequest }) {
                     onChange={(e) =>
                       onUpdateRequest(r.id, { assignedTo: e.target.value })
                     }
-                    placeholder="Worker name"
-                    title="Assign a worker/technician"
+                    placeholder={t('adminWorkerPlaceholder')}
+                    title={t('adminAssignWorker')}
                   />
                 </td>
               </tr>
@@ -110,4 +113,3 @@ function RequestTable({ requests, services, onUpdateRequest }) {
 }
 
 export default RequestTable;
-

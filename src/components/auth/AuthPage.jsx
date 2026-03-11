@@ -165,7 +165,7 @@ function AuthPage({ onAuthSuccess }) {
           name: regName.trim(),
           email: regEmail.trim(),
           password: regPassword,
-          role: portal === "admin" ? "admin" : "user"
+          role: portal === 'admin' ? 'admin' : 'user'
         })
       });
       if (!res.ok) {

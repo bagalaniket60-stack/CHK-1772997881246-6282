@@ -1,15 +1,16 @@
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './AdminDashboard.css';
 import DepartmentRequests from './DepartmentRequests';
 import AdminAnnouncements from './AdminAnnouncements';
 
 const DEPARTMENTS = [
-  { key: 'water', label: 'Water Supply' },
-  { key: 'electricity', label: 'Electricity' },
-  { key: 'sanitation', label: 'Sanitation' },
-  { key: 'property-tax', label: 'Property Tax' },
-  { key: 'damaged-road', label: 'Damaged Road' },
-  { key: 'street-light-issue', label: 'Street Light Issue' }
+  { key: 'water' },
+  { key: 'electricity' },
+  { key: 'sanitation' },
+  { key: 'property-tax' },
+  { key: 'damaged-road' },
+  { key: 'street-light-issue' }
 ];
 
 function AdminDashboard({
@@ -21,6 +22,7 @@ function AdminDashboard({
   onUpdateAnnouncement,
   onLogout
 }) {
+  const { t } = useTranslation();
   const [activeDept, setActiveDept] = useState(DEPARTMENTS[0].key);
 
   const deptCounts = useMemo(() => {
@@ -35,14 +37,13 @@ function AdminDashboard({
     <div className="admin-root">
       <header className="admin-header">
         <div className="admin-header-left">
-          <div className="admin-brand" title="Admin Portal dashboard">
+          <div className="admin-brand" title={t('adminDashboardTitle')}>
             🏛️
           </div>
           <div>
-            <h1 className="admin-header-title">Admin Dashboard</h1>
+            <h1 className="admin-header-title">{t('adminDashboardTitle')}</h1>
             <p className="admin-header-subtitle">
-              View requests, assign workers, update status, and manage
-              announcements.
+              {t('adminDashboardSubtitle')}
             </p>
           </div>
         </div>
@@ -52,43 +53,44 @@ function AdminDashboard({
             type="button"
             className="admin-logout"
             onClick={onLogout}
-            title="Return to login screen"
+            title={t('adminBackToPortal')}
           >
-            Logout
+            {t('adminLogout')}
           </button>
         </div>
       </header>
 
       <main className="admin-main">
-        <div className="admin-tabs" role="tablist" aria-label="Departments">
-          {DEPARTMENTS.map((dept) => (
-            <button
-              key={dept.key}
-              type="button"
-              role="tab"
-              className={`admin-tab ${
-                activeDept === dept.key ? 'active' : ''
-              }`}
-              onClick={() => setActiveDept(dept.key)}
-              aria-selected={activeDept === dept.key}
-              title={`View ${dept.label} requests`}
-            >
-              <span className="admin-tab-label">{dept.label}</span>
-              <span
-                className="admin-tab-count"
-                title={`Total requests in ${dept.label}`}
+        <div className="admin-tabs" role="tablist" aria-label={t('adminDepartmentsLabel')}>
+          {DEPARTMENTS.map((dept) => {
+            const label = t(`services.${dept.key}.name`);
+            return (
+              <button
+                key={dept.key}
+                type="button"
+                role="tab"
+                className={`admin-tab ${
+                  activeDept === dept.key ? 'active' : ''
+                }`}
+                onClick={() => setActiveDept(dept.key)}
+                aria-selected={activeDept === dept.key}
+                title={t('adminViewDeptRequests', { label })}
               >
-                {deptCounts[dept.key] || 0}
-              </span>
-            </button>
-          ))}
+                <span className="admin-tab-label">{label}</span>
+                <span
+                  className="admin-tab-count"
+                  title={t('adminTotalInDept', { label })}
+                >
+                  {deptCounts[dept.key] || 0}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         <DepartmentRequests
           departmentKey={activeDept}
-          departmentLabel={
-            DEPARTMENTS.find((d) => d.key === activeDept)?.label || 'Department'
-          }
+          departmentLabel={t(`services.${activeDept}.name`)}
           requests={requests}
           services={services}
           onUpdateRequest={onUpdateRequest}
@@ -105,4 +107,3 @@ function AdminDashboard({
 }
 
 export default AdminDashboard;
-

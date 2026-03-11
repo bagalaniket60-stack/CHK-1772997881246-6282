@@ -1,10 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './AnnouncementsPanel.css';
 import Card from '../common/Card';
 import AnnouncementList from './AnnouncementList';
 
-// Panel that displays recent announcements on the citizen dashboard
-function AnnouncementsPanel({ t, announcements, services }) {
+function AnnouncementsPanel({ announcements, services }) {
+  const { t } = useTranslation();
+
   return (
     <Card
       title={t('announcementsTitle')}
@@ -17,4 +19,3 @@ function AnnouncementsPanel({ t, announcements, services }) {
 }
 
 export default AnnouncementsPanel;
-
