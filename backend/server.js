@@ -1,3 +1,24 @@
+const express = require("express");
+const cors = require("cors");
+
+const connectDB = require("./db");
+const authRoutes = require("./routes/auth");
+
+const app = express();
+const announcementRoutes = require("./routes/announcement");
+const requestRoutes = require("./routes/request");
+
+
+connectDB();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api",authRoutes);
+
+app.listen(5000,()=>{
+  console.log("Server running on port 5000");
+});
 require('dotenv').config();
 const path = require('path');
 const fs = require('fs');
@@ -11,7 +32,7 @@ const requestRoutes = require('./routes/requestRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const announcementRoutes = require('./routes/announcementRoutes');
 
-const app = express();
+const apps = express();
 
 // Ensure uploads directory exists
 const uploadsDir = path.join(__dirname, 'uploads');
